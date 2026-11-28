@@ -1,0 +1,44 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color: #17243a;
+    background: #f3f6fa;
+    --primary: #1849bc;
+    --border: #d5dfea;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+header { background: #102541; color: white; }
+.topbar, main { max-width: 1080px; margin: 0 auto; padding: 1rem 1.5rem; }
+.topbar, nav, .actions { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.topbar { justify-content: space-between; min-height: 68px; }
+nav a { color: white; padding: .55rem .7rem; border-radius: .4rem; }
+nav a[aria-current] { background: #29486f; text-decoration: none; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.25rem); margin: .7rem 0 .25rem; }
+h2 { margin: 0; }
+.hint { color: #526479; }
+.panel, dialog { padding: 1.3rem; border: 1px solid var(--border); border-radius: .7rem; background: white; }
+.login { max-width: 440px; padding: 1.8rem; margin: 2rem auto; }
+.login input:not([type=hidden]), .login button { width: 100%; }
+.login button { margin-top: 1.2rem; }
+label { display: block; margin: .75rem 0 .35rem; font-weight: 650; }
+input, select, button { font: inherit; border-radius: .4rem; padding: .54rem .75rem; }
+input, select { border: 1px solid #a9b9cc; color: inherit; background: #fff; max-width: 100%; }
+button { border: 1px solid var(--primary); background: var(--primary); color: white; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .56; cursor: default; }
+.secondary { color: var(--primary); background: white; border-color: #b4c3d5; }
+:focus-visible { outline: 3px solid #3274ea; outline-offset: 2px; }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .65rem .75rem; border-bottom: 1px solid var(--border); }
+th { background: #edf2f8; }
+.badge { display: inline-block; padding: .25rem .55rem; border-radius: .4rem; font-size: .86rem; font-weight: 650; white-space: nowrap; }
+.FREE, .ACTIVE, .success { background: #dff5e8; color: #175c3b; }
+.BUSY, .CANCELLED, .error { background: #fdebec; color: #9b2634; }
+.MINE { background: #e6eeff; color: #1849bc; }
+.UNAVAILABLE, .COMPLETED { background: #e9edf2; color: #43546a; }
+.error, .success { padding: .65rem .8rem; border-radius: .4rem; }
+dialog { width: min(92vw, 460px); }
+dialog::backdrop { background: #10254180; }
+.actions { justify-content: flex-end; }

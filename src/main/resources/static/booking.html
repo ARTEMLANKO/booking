@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Университетские переговорные</title>
+    <link rel="stylesheet" href="/booking.css">
+    <script src="/booking.js" defer></script>
+</head>
+<body>
+<header>
+    <div class="topbar">
+        <strong>Университетские переговорные</strong>
+        <nav id="navigation" aria-label="Разделы" hidden>
+            <a href="/schedule">Расписание</a>
+            <a href="/my-bookings">Мои бронирования</a>
+            <form action="/logout" method="post">
+                <input type="hidden" name="csrfToken">
+                <button class="secondary" type="submit">Выйти</button>
+            </form>
+        </nav>
+    </div>
+</header>
+<main>
+    <p id="notice" role="status" hidden></p>
+    <section id="login" class="panel login" hidden>
+        <h1>Вход</h1>
+        <p class="hint">Войдите под своей университетской учётной записью.</p>
+        <form action="/login" method="post">
+            <input type="hidden" name="csrfToken">
+            <label for="login-value">Логин</label>
+            <input id="login-value" name="login" autocomplete="username" maxlength="128" required>
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" autocomplete="current-password"
+                   maxlength="256" required>
+            <p id="login-error" class="error" role="alert" hidden>Неверный логин или пароль.</p>
+            <button type="submit" disabled>Войти</button>
+        </form>
+    </section>
+
+    <section id="schedule" hidden>
+        <h1>Расписание</h1>
+        <p class="hint">Часовые интервалы · московское время</p>
+        <div class="panel">
+            <div class="filters">
+                <div><label for="date">Дата</label><input id="date" type="date" required></div>
+                <div><label for="room">Переговорная</label><select id="room"></select></div>
+            </div>
+            <p id="room-detail" class="hint"></p>
+            <p id="schedule-empty" hidden></p>
+            <div class="table-scroll" id="schedule-table" hidden>
+                <table aria-label="Слоты переговорной">
+                    <thead><tr><th scope="col">Время</th><th scope="col">Состояние</th><th scope="col">Действие</th></tr></thead>
+                    <tbody id="slots"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="my-bookings" hidden>
+        <h1>Мои бронирования</h1>
+        <p class="hint">Московское время</p>
+        <div class="panel">
+            <p id="bookings-empty" hidden>У вас пока нет бронирований.</p>
+            <div class="table-scroll" id="bookings-table" hidden>
+                <table aria-label="Мои бронирования">
+                    <thead><tr>
+                        <th scope="col">Переговорная</th><th scope="col">Дата</th><th scope="col">Время</th>
+                        <th scope="col">Состояние</th><th scope="col">Действие</th>
+                    </tr></thead>
+                    <tbody id="bookings"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+<dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-detail" class="hint"></p>
+    <div class="actions">
+        <button id="back" class="secondary" type="button"></button>
+        <button id="submit" type="button"></button>
+    </div>
+</dialog>
+</body>
+</html>
